@@ -1,0 +1,13 @@
+services:
+  kromatik-backend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Ganti dengan URL HTTPS publik servermu agar link download valid dari browser
+      PUBLIC_BASE_URL: "https://api-dl.domainkamu.com"
+      # Untuk keamanan produksi, isi dengan domain frontend KROMATIK milikmu
+      CORS_ORIGINS: "*"
+      MAX_DURATION_SEC: "3600"
+      MAX_FILESIZE_MB: "250"
